@@ -17,8 +17,9 @@
   --button-border: #42617d;
   --button-fill: #142a40;
 
-  --light-duration: 4.8s;
-  --topper-duration: 6s;
+  --light-duration: 3.6s;
+  --light-phase-offset: calc(var(--light-duration) / -3);
+  --topper-duration: 4.8s;
   --snow-duration: 20s;
   --snow-fast-duration: 15s;
 
@@ -135,7 +136,7 @@ body {
   text-shadow:
     0 0 0.7em #ffd08a99,
     0 0 1.8em #ffd08a66;
-  animation: glow var(--topper-duration) ease-in-out infinite var(--motion-state);
+  animation: blink-topper var(--topper-duration) ease-in-out infinite var(--motion-state);
 }
 
 .tree-outline {
@@ -165,22 +166,25 @@ body {
   color: var(--ice);
 }
 
-.tree-light-warm,
-.tree-light-cool {
-  text-shadow: 0 0 0.7em currentColor;
-  animation: twinkle var(--light-duration) ease-in-out infinite var(--motion-state);
+.tree-light {
+  text-shadow: 0 0 0.85em currentColor;
+  animation: blink-light var(--light-duration) ease-in-out infinite var(--motion-state);
 }
 
-.tree-art :is(.tree-light-warm, .tree-light-cool):nth-of-type(3n + 1) {
-  animation-delay: -1.6s;
+.tree-light:nth-child(3n + 1 of .tree-light) {
+  animation-delay: var(--light-phase-offset);
 }
 
-.tree-art :is(.tree-light-warm, .tree-light-cool):nth-of-type(3n + 2) {
-  animation-delay: -3.2s;
+.tree-light:nth-child(3n + 2 of .tree-light) {
+  animation-delay: calc(2 * var(--light-phase-offset));
 }
 
 .tree-trunk {
   color: var(--bark);
+}
+
+.tree-present-ribbon {
+  color: var(--paper);
 }
 
 .tree-present-edge,
@@ -226,25 +230,30 @@ body {
   clip-path: polygon(10% 0, 100% 50%, 10% 100%);
 }
 
-@keyframes twinkle {
+@keyframes blink-light {
   0%,
+  38%,
   100% {
-    opacity: 0.62;
+    opacity: 0.22;
   }
 
-  50% {
+  7%,
+  31% {
     opacity: 1;
   }
 }
 
-@keyframes glow {
+@keyframes blink-topper {
   0%,
+  37%,
+  83%,
   100% {
-    opacity: 0.78;
+    opacity: 1;
   }
 
-  50% {
-    opacity: 1;
+  45%,
+  75% {
+    opacity: 0.42;
   }
 }
 

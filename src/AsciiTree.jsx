@@ -8,14 +8,15 @@ const glyphClasses = {
   '~': 'tree-garland',
   o: 'tree-bauble-red',
   '@': 'tree-bauble-gold',
-  '*': 'tree-light-warm',
-  '+': 'tree-light-cool',
+  '*': 'tree-light tree-light-warm',
+  '+': 'tree-light tree-light-cool',
   '|': 'tree-trunk',
   '%': 'tree-trunk',
   '[': 'tree-present-edge',
   ']': 'tree-present-edge',
   '=': 'tree-present-gold',
   '#': 'tree-present-red',
+  x: 'tree-present-ribbon',
   '.': 'tree-snow',
 };
 
