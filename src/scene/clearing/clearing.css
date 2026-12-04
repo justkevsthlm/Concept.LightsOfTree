@@ -1,0 +1,34 @@
+.clearing {
+  --distant-firs: #315573;
+  --distant-snow: #395c79;
+
+  position: absolute;
+  z-index: -1;
+  inset-block-end: 6%;
+  inset-inline-start: 50%;
+  inline-size: min(100vw, 68rem);
+  transform: translateX(-50%);
+  font-size: clamp(0.4rem, 1.8vw, 1rem);
+  line-height: 0.95;
+  pointer-events: none;
+}
+
+.clearing pre {
+  margin-block: 0;
+  font: inherit;
+  font-variant-ligatures: none;
+}
+
+.clearing-firs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-inline: clamp(0.25rem, 3vw, 2.5rem);
+  color: var(--distant-firs);
+}
+
+.clearing-snowbank {
+  inline-size: max-content;
+  margin-inline: auto;
+  color: var(--distant-snow);
+}

@@ -1,0 +1,122 @@
+.tree {
+  --clearing-glow: #2b54917d;
+  --pine-light: #76c9ae;
+  --pine-green: #4b9d88;
+  --garland: #d3bb80;
+  --cranberry: #ff9093;
+  --bark: #c49376;
+  --light-duration: 3.6s;
+  --light-phase-offset: calc(var(--light-duration) / -3);
+  --topper-duration: 4.8s;
+
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+}
+
+.tree::before {
+  position: absolute;
+  z-index: -1;
+  inset: -3% -5% -5%;
+  background: radial-gradient(ellipse at 50% 53%, var(--clearing-glow), transparent 70%);
+  content: '';
+}
+
+.tree-art {
+  inline-size: 51ch;
+  margin: 0;
+  font-family: var(--monospace);
+  font-size: clamp(0.5rem, min(4.6vw - 0.4rem, 1.95svh), 1.125rem);
+  line-height: 0.93;
+  white-space: pre;
+  font-variant-ligatures: none;
+}
+
+.tree-topper {
+  --topper-glow: 0 0 0.7em #ffd08a99, 0 0 1.8em #ffd08a66;
+
+  color: var(--gold);
+  text-shadow: var(--topper-glow);
+  animation: blink-topper var(--topper-duration) step-end infinite var(--motion-state);
+}
+
+.tree-outline {
+  color: var(--pine-light);
+}
+
+.tree-needle {
+  color: var(--pine-green);
+}
+
+.tree-garland {
+  color: var(--garland);
+}
+
+.tree-bauble-red,
+.tree-present-red {
+  color: var(--cranberry);
+}
+
+.tree-bauble-gold,
+.tree-present-gold,
+.tree-light-warm {
+  color: var(--gold);
+}
+
+.tree-light-cool {
+  color: var(--ice);
+}
+
+.tree-light {
+  text-shadow: 0 0 0.85em currentColor;
+  animation: blink-light var(--light-duration) ease-in-out infinite var(--motion-state);
+}
+
+.tree-light:nth-child(3n + 1 of .tree-light) {
+  animation-delay: var(--light-phase-offset);
+}
+
+.tree-light:nth-child(3n + 2 of .tree-light) {
+  animation-delay: calc(2 * var(--light-phase-offset));
+}
+
+.tree-trunk {
+  color: var(--bark);
+}
+
+.tree-present-ribbon {
+  color: var(--paper);
+}
+
+.tree-present-edge,
+.tree-snow {
+  color: var(--snow-blue);
+}
+
+@keyframes blink-light {
+  0%,
+  38%,
+  100% {
+    opacity: 0.22;
+  }
+
+  7%,
+  31% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink-topper {
+  0%,
+  62%,
+  100% {
+    text-shadow: var(--topper-glow);
+  }
+
+  50% {
+    text-shadow:
+      0 0 0.35em var(--paper),
+      0 0 1.25em var(--gold),
+      0 0 2em #ffd08a99;
+  }
+}
