@@ -1,3 +1,4 @@
+import ForestClearing from './ForestClearing';
 import { treeBody, treeGround, treeTopper } from './treeArt';
 
 const glyphClasses = {
@@ -25,8 +26,10 @@ export default function AsciiTree() {
     <figure
       className="tree"
       role="img"
-      aria-label="An ASCII Christmas tree with a golden star, colorful ornaments, and gifts in the snow"
+      aria-label="An ASCII Christmas tree with a golden star, colorful ornaments, and gifts in a snowy forest clearing"
     >
+      <ForestClearing />
+
       <pre className="tree-art" aria-hidden="true">
         <span className="tree-topper">{treeTopper}</span>
         {'\n'}
