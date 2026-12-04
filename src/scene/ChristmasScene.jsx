@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import AsciiTree from './AsciiTree';
-import Sky from './Sky';
+import ForestClearing from './clearing/ForestClearing';
+import Sky from './sky/Sky';
+import AsciiTree from './tree/AsciiTree';
+import './scene.css';
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
-export default function App() {
+export default function ChristmasScene() {
   const [isPaused, setIsPaused] = useState(
     () => window.matchMedia(reducedMotionQuery).matches,
   );
@@ -37,7 +39,9 @@ export default function App() {
         Christmas <em>in ASCII</em>
       </h1>
 
-      <AsciiTree />
+      <AsciiTree>
+        <ForestClearing />
+      </AsciiTree>
 
       <button
         className="motion-button"

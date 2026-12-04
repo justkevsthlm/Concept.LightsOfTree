@@ -1,0 +1,108 @@
+:root {
+  color-scheme: dark;
+
+  --night: #071322;
+  --snow-blue: #82a6c4;
+  --snow-white: #e7f2fc;
+  --paper: #fff3d7;
+  --gold: #ffd08a;
+  --ice: #b7eef7;
+
+  --monospace: 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  font-family: var(--monospace);
+  color: var(--snow-white);
+  background-color: var(--night);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.scene {
+  --night-deep: #050d19;
+  --night-blue: #122841;
+
+  --motion-state: running;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-block-size: 100svh;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.9rem, 2.2svh, 1.65rem);
+  padding: clamp(1.5rem, 4svh, 3rem) 0.75rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 77%, #1b355373 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 48%, var(--night-blue), transparent 68%),
+    linear-gradient(var(--night-deep), var(--night) 58%, #0c1e30);
+}
+
+.scene[data-paused='true'] {
+  --motion-state: paused;
+}
+
+.scene-title {
+  --serif: Georgia, 'Times New Roman', serif;
+
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, min(7.5vw, 7svh), 4.25rem);
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: -0.035em;
+  color: var(--paper);
+}
+
+.scene-title em {
+  color: var(--snow-white);
+  font-weight: inherit;
+}
+
+.motion-button {
+  --button-border: #42617d;
+  --button-fill: #142a40;
+
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  min-inline-size: 11.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--button-border);
+  font-family: var(--monospace);
+  font-size: 0.875rem;
+  color: var(--snow-white);
+  background: var(--night);
+  cursor: pointer;
+}
+
+.motion-button:hover {
+  border-color: var(--snow-blue);
+  background: var(--button-fill);
+}
+
+.motion-button:focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 3px;
+}
+
+.motion-icon {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-inline: 2px solid var(--gold);
+}
+
+.scene[data-paused='true'] .motion-icon {
+  border: 0;
+  background: var(--gold);
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+}

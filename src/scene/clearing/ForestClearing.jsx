@@ -1,3 +1,5 @@
+import './clearing.css';
+
 const leftFirs = String.raw`     ^
     / \         ^
    /   \       / \

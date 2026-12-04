@@ -1,0 +1,49 @@
+.sky {
+  --snow-duration: 20s;
+  --snow-fast-duration: 15s;
+
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  pointer-events: none;
+}
+
+.sky-star {
+  position: absolute;
+  color: var(--snow-blue);
+  font-size: 0.875rem;
+  opacity: 0.55;
+}
+
+.snowflake {
+  position: absolute;
+  inset-block-start: -1rem;
+  color: var(--snow-white);
+  font-size: 0.625rem;
+  animation: snowfall var(--snow-duration) linear infinite var(--motion-state);
+}
+
+.snowflake:nth-of-type(even) {
+  color: var(--snow-blue);
+  font-size: 0.5rem;
+  animation-duration: var(--snow-fast-duration);
+}
+
+@keyframes snowfall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  12%,
+  80% {
+    opacity: 0.42;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(1.75rem, calc(100cqh + 1rem));
+  }
+}

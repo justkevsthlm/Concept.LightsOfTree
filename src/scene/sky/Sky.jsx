@@ -1,3 +1,5 @@
+import './sky.css';
+
 const stars = [
   [7, 17, '+'],
   [12, 72, '.'],
