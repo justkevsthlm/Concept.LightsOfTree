@@ -1,6 +1,9 @@
 import './sky.css';
 
-const stars = [
+type SkyStar = readonly [across: number, down: number, glyph: '.' | '+'];
+type Snowflake = readonly [across: number, secondsIntoFall: number];
+
+const stars: readonly SkyStar[] = [
   [7, 17, '+'],
   [12, 72, '.'],
   [18, 30, '.'],
@@ -17,8 +20,7 @@ const stars = [
   [93, 18, '.'],
 ];
 
-// Position across the sky, followed by the starting offset in seconds.
-const snowflakes = [
+const snowflakes: readonly Snowflake[] = [
   [3, 5],
   [8, 15],
   [12, 9],

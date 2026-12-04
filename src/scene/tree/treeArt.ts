@@ -1,4 +1,4 @@
-// Leading spaces position each row on the same 51-column canvas.
+// Leading spaces align each row on the 51-column canvas.
 export const treeTopper = String.raw`                         .
                         / \
                     ___/ * \___

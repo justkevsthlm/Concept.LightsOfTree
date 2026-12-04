@@ -1,6 +1,6 @@
 import './clearing.css';
 
-const leftFirs = String.raw`     ^
+const leftGrove = String.raw`     ^
     / \         ^
    /   \       / \
   /_____\     /___\
@@ -10,7 +10,7 @@ const leftFirs = String.raw`     ^
      |          |       /___\
                           |`;
 
-const rightFirs = String.raw`                  ^
+const rightGrove = String.raw`                  ^
        ^         / \
       / \       /   \
      /___\     /_____\
@@ -28,8 +28,8 @@ export default function ForestClearing() {
   return (
     <div className="clearing" aria-hidden="true">
       <div className="clearing-firs">
-        <pre>{leftFirs}</pre>
-        <pre>{rightFirs}</pre>
+        <pre>{leftGrove}</pre>
+        <pre>{rightGrove}</pre>
       </div>
 
       <pre className="clearing-snowbank">{snowbank}</pre>

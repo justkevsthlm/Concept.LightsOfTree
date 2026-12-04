@@ -14,7 +14,7 @@ export default function ChristmasScene() {
   useEffect(() => {
     const preference = window.matchMedia(reducedMotionQuery);
 
-    function syncMotionPreference(event) {
+    function syncMotionPreference(event: MediaQueryListEvent) {
       setIsPaused(event.matches);
     }
 

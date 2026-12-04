@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { treeBody, treeGround, treeTopper } from './treeArt';
 import './tree.css';
 
-const glyphClasses = {
+const glyphClasses: Partial<Record<string, string>> = {
   '/': 'tree-outline',
   '\\': 'tree-outline',
   _: 'tree-outline',
@@ -21,7 +22,7 @@ const glyphClasses = {
   '.': 'tree-snow',
 };
 
-export default function AsciiTree({ children }) {
+export default function AsciiTree({ children }: { children?: ReactNode }) {
   return (
     <figure
       className="tree"
